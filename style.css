@@ -13,15 +13,33 @@ html {
 body {
     font-family: 'Inter', sans-serif;
     background: #000;
-    color: #e0e0e0;
+    color: #fff;
     overflow-x: hidden;
     line-height: 1.6;
     min-height: 100vh;
+    overflow-y: scroll;
+}
+
+body::-webkit-scrollbar {
+    width: 8px;
+}
+
+body::-webkit-scrollbar-track {
+    background: #111;
+}
+
+body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
 }
 
 ::selection {
-    background: rgba(0, 168, 255, 0.3);
-    color: white;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
 }
 
 /* ===== CUSTOM CURSOR ===== */
@@ -35,25 +53,28 @@ body {
 .cursor--large {
     width: 40px;
     height: 40px;
-    border: 2px solid rgba(0, 168, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 50%;
     transform: translate(-50%, -50%);
+    background: transparent;
+    backdrop-filter: blur(2px);
 }
 
 .cursor--small {
-    width: 8px;
-    height: 8px;
-    background: #00A8FF;
+    width: 4px;
+    height: 4px;
+    background: #fff;
     border-radius: 50%;
     transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
 }
 
-/* Cursor effects for interactive elements */
+/* Cursor effects */
 a:hover ~ .cursor--large,
 button:hover ~ .cursor--large,
 .play-btn-main:hover ~ .cursor--large {
-    transform: translate(-50%, -50%) scale(1.5);
-    border-color: rgba(0, 168, 255, 0.8);
+    transform: translate(-50%, -50%) scale(1.2);
+    border-color: rgba(255, 255, 255, 0.8);
 }
 
 /* ===== NAVIGATION ===== */
@@ -104,16 +125,14 @@ button:hover ~ .cursor--large,
 .logo-primary {
     font-size: 1.6rem;
     font-weight: 900;
-    background: linear-gradient(135deg, #fff 0%, #ccc 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #fff;
     letter-spacing: -0.5px;
 }
 
 .logo-secondary {
     font-size: 0.85rem;
-    font-weight: 500;
-    color: #888;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.6);
     letter-spacing: 2px;
     text-transform: uppercase;
 }
@@ -126,24 +145,24 @@ button:hover ~ .cursor--large,
 }
 
 .nav-link {
-    color: #aaa;
+    color: rgba(255, 255, 255, 0.7);
     text-decoration: none;
-    font-weight: 500;
+    font-weight: 400;
     font-size: 0.9rem;
-    letter-spacing: 0.5px;
+    letter-spacing: 1px;
     display: flex;
     align-items: center;
     gap: 0.5rem;
     padding: 0.5rem 0;
     position: relative;
-    transition: color 0.3s ease;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
 }
 
 .nav-num {
-    font-size: 0.8rem;
-    color: #00A8FF;
-    opacity: 0.7;
-    transition: opacity 0.3s ease;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.4);
+    transition: color 0.3s ease;
 }
 
 .nav-link:hover {
@@ -151,7 +170,7 @@ button:hover ~ .cursor--large,
 }
 
 .nav-link:hover .nav-num {
-    opacity: 1;
+    color: rgba(255, 255, 255, 0.8);
 }
 
 .nav-link::after {
@@ -160,8 +179,8 @@ button:hover ~ .cursor--large,
     bottom: 0;
     left: 0;
     width: 0;
-    height: 2px;
-    background: linear-gradient(90deg, #00A8FF, #0097E6);
+    height: 1px;
+    background: #fff;
     transition: width 0.3s ease;
 }
 
@@ -172,25 +191,25 @@ button:hover ~ .cursor--large,
 /* Navigation Actions */
 .btn-contact {
     padding: 0.8rem 1.8rem;
-    background: rgba(0, 168, 255, 0.1);
-    color: white;
-    border: 1px solid rgba(0, 168, 255, 0.3);
-    border-radius: 50px;
-    font-weight: 600;
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0;
+    font-weight: 400;
     font-size: 0.9rem;
     display: flex;
     align-items: center;
     gap: 0.5rem;
     transition: all 0.3s ease;
     text-decoration: none;
-    backdrop-filter: blur(10px);
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
 .btn-contact:hover {
-    background: rgba(0, 168, 255, 0.2);
-    border-color: rgba(0, 168, 255, 0.5);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.4);
     transform: translateY(-2px);
-    box-shadow: 0 10px 30px rgba(0, 168, 255, 0.2);
 }
 
 .menu-toggle {
@@ -205,7 +224,7 @@ button:hover ~ .cursor--large,
 .hamburger span {
     display: block;
     width: 24px;
-    height: 2px;
+    height: 1px;
     background: white;
     margin: 4px 0;
     transition: 0.3s;
@@ -217,26 +236,13 @@ button:hover ~ .cursor--large,
     padding: 8rem 4rem 4rem;
     position: relative;
     overflow: hidden;
-    background: 
-        radial-gradient(circle at 20% 50%, rgba(0, 168, 255, 0.05) 0%, transparent 50%),
-        linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 1));
+    background: #000;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-}
-
-.hero::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: 
-        radial-gradient(circle at 80% 20%, rgba(0, 168, 255, 0.03) 0%, transparent 50%);
-    pointer-events: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .hero-content {
@@ -252,33 +258,32 @@ button:hover ~ .cursor--large,
     gap: 1rem;
     margin-bottom: 3rem;
     padding: 0.5rem 1.5rem;
-    background: rgba(0, 168, 255, 0.1);
-    border: 1px solid rgba(0, 168, 255, 0.2);
-    border-radius: 50px;
-    backdrop-filter: blur(10px);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0;
 }
 
 .badge-text {
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: 400;
     letter-spacing: 2px;
-    color: #00A8FF;
+    color: rgba(255, 255, 255, 0.7);
     text-transform: uppercase;
 }
 
 .badge-line {
     width: 30px;
     height: 1px;
-    background: #00A8FF;
-    opacity: 0.5;
+    background: rgba(255, 255, 255, 0.3);
 }
 
 .hero-title {
     font-size: 4.5rem;
-    font-weight: 900;
+    font-weight: 300;
     line-height: 1.1;
     margin-bottom: 2rem;
     letter-spacing: -1px;
+    text-transform: uppercase;
 }
 
 .title-line {
@@ -287,31 +292,18 @@ button:hover ~ .cursor--large,
 }
 
 .title-highlight {
-    background: linear-gradient(135deg, #00A8FF 0%, #0097E6 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    font-weight: 400;
     position: relative;
     display: inline-block;
 }
 
-.title-highlight::after {
-    content: '';
-    position: absolute;
-    bottom: -5px;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: linear-gradient(90deg, #00A8FF, transparent);
-    opacity: 0.5;
-}
-
 .title-period {
-    color: #00A8FF;
+    color: #fff;
 }
 
 .hero-subtitle {
-    font-size: 1.2rem;
-    color: #aaa;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7);
     max-width: 700px;
     margin: 0 auto 4rem;
     line-height: 1.8;
@@ -339,7 +331,7 @@ button:hover ~ .cursor--large,
 
 .stat-number {
     font-size: 3rem;
-    font-weight: 800;
+    font-weight: 300;
     color: #fff;
     margin-bottom: 0.5rem;
     font-family: 'Inter', sans-serif;
@@ -347,10 +339,10 @@ button:hover ~ .cursor--large,
 
 .stat-label {
     font-size: 0.9rem;
-    color: #888;
+    color: rgba(255, 255, 255, 0.6);
     text-transform: uppercase;
     letter-spacing: 2px;
-    font-weight: 500;
+    font-weight: 400;
 }
 
 /* Hero Actions */
@@ -364,39 +356,29 @@ button:hover ~ .cursor--large,
 .btn-primary, .btn-secondary {
     padding: 1.2rem 2.5rem;
     border: none;
-    border-radius: 50px;
-    font-weight: 600;
-    font-size: 1rem;
+    border-radius: 0;
+    font-weight: 400;
+    font-size: 0.9rem;
     display: flex;
     align-items: center;
     gap: 0.75rem;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     text-decoration: none;
     cursor: pointer;
-    letter-spacing: 0.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-primary:hover, .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-3px);
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, #00A8FF 0%, #0097E6 100%);
-    color: white;
-    box-shadow: 0 10px 40px rgba(0, 168, 255, 0.2);
-}
-
-.btn-primary:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 60px rgba(0, 168, 255, 0.4);
-}
-
-.btn-secondary {
-    background: rgba(255, 255, 255, 0.05);
-    color: #ccc;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-}
-
-.btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.1);
-    transform: translateY(-5px);
     border-color: rgba(255, 255, 255, 0.3);
 }
 
@@ -413,24 +395,34 @@ button:hover ~ .cursor--large,
 }
 
 .scroll-text {
-    font-size: 0.8rem;
-    color: #666;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.4);
     letter-spacing: 3px;
     text-transform: uppercase;
-    font-weight: 500;
+    font-weight: 400;
 }
 
 .scroll-line {
     width: 1px;
     height: 60px;
-    background: linear-gradient(to bottom, #00A8FF, transparent);
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), transparent);
     animation: scrollLine 2s ease-in-out infinite;
+}
+
+.section-divider {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.05);
 }
 
 /* ===== SECTIONS ===== */
 .section {
     padding: 8rem 4rem;
     position: relative;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .section-header {
@@ -439,40 +431,37 @@ button:hover ~ .cursor--large,
 }
 
 .section-number {
-    font-size: 0.9rem;
-    color: #00A8FF;
-    opacity: 0.7;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.4);
     margin-bottom: 0.5rem;
-    font-weight: 500;
+    font-weight: 400;
     letter-spacing: 2px;
 }
 
 .section-title h2 {
-    font-size: 3.5rem;
-    font-weight: 800;
+    font-size: 3rem;
+    font-weight: 300;
     margin-bottom: 1rem;
     letter-spacing: -0.5px;
+    text-transform: uppercase;
 }
 
 .highlight {
-    background: linear-gradient(135deg, #00A8FF 0%, #0097E6 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    position: relative;
+    font-weight: 400;
 }
 
 .section-subtitle {
-    font-size: 1.1rem;
-    color: #888;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.6);
     max-width: 500px;
     margin: 0 auto;
     font-weight: 300;
-    letter-spacing: 0.5px;
+    letter-spacing: 1px;
 }
 
 /* ===== GAMES SECTION ===== */
 .games-section {
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 1));
+    background: #000;
 }
 
 .featured-game {
@@ -485,38 +474,36 @@ button:hover ~ .cursor--large,
     grid-template-columns: 1fr 1fr;
     gap: 4rem;
     align-items: center;
-    background: rgba(255, 255, 255, 0.02);
+    background: transparent;
     border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 30px;
     padding: 4rem;
-    backdrop-filter: blur(20px);
 }
 
 .featured-badge {
     display: inline-block;
     padding: 0.8rem 1.5rem;
-    background: linear-gradient(135deg, #ff0064 0%, #ff3366 100%);
-    color: white;
-    border-radius: 50px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: 400;
     letter-spacing: 1px;
     margin-bottom: 2rem;
+    text-transform: uppercase;
 }
 
 .game-title-main {
     font-size: 3rem;
-    font-weight: 800;
+    font-weight: 300;
     margin-bottom: 1.5rem;
-    background: linear-gradient(135deg, #fff 0%, #ccc 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #fff;
     letter-spacing: -1px;
+    text-transform: uppercase;
 }
 
 .game-desc-main {
     font-size: 1.1rem;
-    color: #aaa;
+    color: rgba(255, 255, 255, 0.7);
     line-height: 1.8;
     margin-bottom: 2.5rem;
     font-weight: 300;
@@ -534,28 +521,28 @@ button:hover ~ .cursor--large,
     align-items: center;
     gap: 1rem;
     padding: 1.5rem;
-    background: rgba(255, 255, 255, 0.03);
-    border-radius: 15px;
+    background: transparent;
     border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .stat-detail i {
     font-size: 1.5rem;
-    color: #00A8FF;
+    color: rgba(255, 255, 255, 0.7);
 }
 
 .stat-number-detail {
     font-size: 1.5rem;
-    font-weight: 700;
+    font-weight: 300;
     color: white;
     margin-bottom: 0.25rem;
 }
 
 .stat-label-detail {
     font-size: 0.8rem;
-    color: #888;
+    color: rgba(255, 255, 255, 0.6);
     text-transform: uppercase;
     letter-spacing: 1px;
+    font-weight: 400;
 }
 
 .game-features-main {
@@ -567,35 +554,37 @@ button:hover ~ .cursor--large,
 
 .feature-tag {
     padding: 0.6rem 1.2rem;
-    background: rgba(0, 168, 255, 0.1);
-    border: 1px solid rgba(0, 168, 255, 0.2);
-    border-radius: 50px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
     font-size: 0.8rem;
-    font-weight: 600;
-    color: #00A8FF;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.7);
     letter-spacing: 0.5px;
+    text-transform: uppercase;
 }
 
 .play-btn-main {
     width: 100%;
     padding: 1.2rem;
-    background: linear-gradient(135deg, #00A8FF 0%, #0097E6 100%);
-    color: white;
-    border: none;
-    border-radius: 15px;
-    font-size: 1rem;
-    font-weight: 600;
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0;
+    font-size: 0.9rem;
+    font-weight: 400;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
     transition: all 0.3s ease;
     letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
 .play-btn-main:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.4);
     transform: translateY(-3px);
-    box-shadow: 0 20px 60px rgba(0, 168, 255, 0.3);
 }
 
 .game-visual {
@@ -606,35 +595,60 @@ button:hover ~ .cursor--large,
 }
 
 .visual-placeholder {
-    width: 300px;
-    height: 300px;
-    background: linear-gradient(135deg, rgba(0, 168, 255, 0.1), rgba(255, 0, 100, 0.1));
-    border-radius: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 100%;
+    height: 400px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.05);
     position: relative;
     overflow: hidden;
 }
 
 .visual-glow {
     position: absolute;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(0, 168, 255, 0.2) 0%, transparent 70%);
-    animation: rotateGlow 10s linear infinite;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
 }
 
-.visual-placeholder i {
-    font-size: 5rem;
-    color: rgba(255, 255, 255, 0.2);
+.game-screenshot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.screenshot-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.screenshot-content {
     position: relative;
-    z-index: 1;
+    z-index: 2;
+}
+
+.screenshot-content i {
+    font-size: 4rem;
+    color: rgba(255, 255, 255, 0.2);
+    margin-bottom: 1rem;
+}
+
+.screenshot-content span {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 300;
 }
 
 /* ===== AI SECTION ===== */
 .ai-section {
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0.9));
+    background: #000;
 }
 
 .ai-showcase {
@@ -643,33 +657,30 @@ button:hover ~ .cursor--large,
 }
 
 .ai-card {
-    background: rgba(255, 255, 255, 0.02);
+    background: transparent;
     border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 30px;
     padding: 4rem;
     text-align: center;
-    backdrop-filter: blur(20px);
 }
 
 .ai-icon {
     font-size: 4rem;
-    color: #00A8FF;
+    color: rgba(255, 255, 255, 0.7);
     margin-bottom: 2rem;
-    opacity: 0.8;
+    opacity: 0.7;
 }
 
 .ai-title {
     font-size: 2.5rem;
-    font-weight: 800;
+    font-weight: 300;
     margin-bottom: 1.5rem;
-    background: linear-gradient(135deg, #fff 0%, #ccc 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #fff;
+    text-transform: uppercase;
 }
 
 .ai-desc {
     font-size: 1.1rem;
-    color: #aaa;
+    color: rgba(255, 255, 255, 0.7);
     line-height: 1.8;
     margin-bottom: 3rem;
     font-weight: 300;
@@ -691,35 +702,35 @@ button:hover ~ .cursor--large,
     align-items: center;
     gap: 0.75rem;
     padding: 1.5rem;
-    background: rgba(255, 255, 255, 0.03);
-    border-radius: 15px;
+    background: transparent;
     border: 1px solid rgba(255, 255, 255, 0.05);
     min-width: 150px;
 }
 
 .ai-feature i {
     font-size: 2rem;
-    color: #00A8FF;
+    color: rgba(255, 255, 255, 0.7);
 }
 
 .ai-feature span {
     font-size: 0.9rem;
-    font-weight: 600;
-    color: #ccc;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
 }
 
 .ai-cta {
     margin-top: 3rem;
     padding: 2rem;
-    background: rgba(0, 168, 255, 0.05);
-    border-radius: 20px;
-    border: 1px solid rgba(0, 168, 255, 0.1);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .ai-cta p {
     font-size: 1rem;
-    color: #aaa;
+    color: rgba(255, 255, 255, 0.7);
     margin-bottom: 1.5rem;
+    font-weight: 300;
 }
 
 .notify-form {
@@ -732,45 +743,115 @@ button:hover ~ .cursor--large,
 .notify-form input {
     flex: 1;
     padding: 1rem 1.5rem;
-    background: rgba(255, 255, 255, 0.05);
+    background: transparent;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
     color: white;
     font-size: 1rem;
     transition: all 0.3s ease;
+    font-weight: 300;
 }
 
 .notify-form input:focus {
     outline: none;
-    border-color: #00A8FF;
-    background: rgba(0, 168, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.02);
 }
 
 .notify-form input::placeholder {
-    color: #666;
+    color: rgba(255, 255, 255, 0.3);
 }
 
 .notify-btn {
     padding: 1rem 2rem;
-    background: linear-gradient(135deg, #00A8FF 0%, #0097E6 100%);
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-weight: 600;
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-weight: 400;
     font-size: 1rem;
     cursor: pointer;
     transition: all 0.3s ease;
     letter-spacing: 0.5px;
+    text-transform: uppercase;
 }
 
 .notify-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 30px rgba(0, 168, 255, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* ===== MESSAGE SECTION ===== */
+.message-section {
+    background: #000;
+}
+
+.message-showcase {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.message-card {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 4rem;
+    position: relative;
+}
+
+.message-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.message-icon {
+    font-size: 3rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 2rem;
+    opacity: 0.5;
+}
+
+.message-content {
+    text-align: left;
+}
+
+.message-title {
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin-bottom: 2rem;
+    color: #fff;
+    letter-spacing: -0.5px;
+}
+
+.message-text {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    font-weight: 300;
+}
+
+.message-text p {
+    margin-bottom: 1.5rem;
+}
+
+.message-signature {
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.message-signature p {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 300;
+    letter-spacing: 1px;
 }
 
 /* ===== ABOUT SECTION ===== */
 .about-section {
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), #000);
+    background: #000;
 }
 
 .about-content {
@@ -779,33 +860,30 @@ button:hover ~ .cursor--large,
 }
 
 .about-card {
-    background: rgba(255, 255, 255, 0.02);
+    background: transparent;
     border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 30px;
     padding: 4rem;
     text-align: center;
-    backdrop-filter: blur(20px);
 }
 
 .about-icon {
     font-size: 3rem;
-    color: #00A8FF;
+    color: rgba(255, 255, 255, 0.7);
     margin-bottom: 2rem;
     opacity: 0.8;
 }
 
 .about-title {
     font-size: 2.5rem;
-    font-weight: 800;
+    font-weight: 300;
     margin-bottom: 1.5rem;
-    background: linear-gradient(135deg, #fff 0%, #ccc 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #fff;
+    text-transform: uppercase;
 }
 
 .about-desc {
     font-size: 1.1rem;
-    color: #aaa;
+    color: rgba(255, 255, 255, 0.7);
     line-height: 1.8;
     margin-bottom: 3rem;
     font-weight: 300;
@@ -826,35 +904,39 @@ button:hover ~ .cursor--large,
     align-items: center;
     gap: 1rem;
     padding: 2rem;
-    background: rgba(255, 255, 255, 0.03);
-    border-radius: 15px;
+    background: transparent;
     border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .principle i {
     font-size: 2rem;
-    color: #00A8FF;
+    color: rgba(255, 255, 255, 0.7);
 }
 
 .principle h4 {
     font-size: 1.2rem;
-    font-weight: 600;
+    font-weight: 400;
     color: white;
     margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .principle p {
     font-size: 0.9rem;
-    color: #888;
+    color: rgba(255, 255, 255, 0.6);
     line-height: 1.5;
+    font-weight: 300;
 }
 
 .contact-info {
     margin-top: 3rem;
     padding: 2rem;
-    background: rgba(0, 168, 255, 0.05);
-    border-radius: 20px;
-    border: 1px solid rgba(0, 168, 255, 0.1);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
 }
 
 .contact-item {
@@ -863,25 +945,26 @@ button:hover ~ .cursor--large,
     justify-content: center;
     gap: 1rem;
     font-size: 1.1rem;
-    color: #ccc;
+    color: rgba(255, 255, 255, 0.7);
     cursor: pointer;
     transition: color 0.3s ease;
+    text-decoration: none;
+    font-weight: 300;
 }
 
 .contact-item:hover {
-    color: #00A8FF;
+    color: #fff;
 }
 
 .contact-item i {
-    color: #00A8FF;
+    color: rgba(255, 255, 255, 0.7);
 }
 
 /* ===== FOOTER ===== */
 .footer {
-    background: rgba(5, 5, 5, 0.95);
+    background: #000;
     border-top: 1px solid rgba(255, 255, 255, 0.05);
     padding: 4rem 0 2rem;
-    backdrop-filter: blur(20px);
 }
 
 .footer-content {
@@ -900,11 +983,35 @@ button:hover ~ .cursor--large,
 
 .footer-tagline {
     font-size: 1rem;
-    color: #888;
+    color: rgba(255, 255, 255, 0.6);
     line-height: 1.6;
     margin-bottom: 2rem;
     font-weight: 300;
     letter-spacing: 0.5px;
+}
+
+.footer-social {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.social-icon:hover {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
 }
 
 .footer-links {
@@ -915,24 +1022,26 @@ button:hover ~ .cursor--large,
 
 .link-group h4 {
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: 400;
     margin-bottom: 1.5rem;
     color: #fff;
     letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
 .link-group a {
     display: block;
-    color: #888;
+    color: rgba(255, 255, 255, 0.6);
     text-decoration: none;
     margin-bottom: 0.75rem;
     font-size: 0.9rem;
-    transition: color 0.3s ease;
+    transition: all 0.3s ease;
     font-weight: 300;
+    text-transform: uppercase;
 }
 
 .link-group a:hover {
-    color: #00A8FF;
+    color: #fff;
     transform: translateX(5px);
 }
 
@@ -944,15 +1053,22 @@ button:hover ~ .cursor--large,
     text-align: center;
 }
 
+.footer-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.05);
+    margin-top: 2rem;
+}
+
 .copyright {
-    color: #666;
+    color: rgba(255, 255, 255, 0.4);
     font-size: 0.9rem;
     line-height: 1.6;
 }
 
 .copyright-sub {
     font-size: 0.8rem;
-    color: #555;
+    color: rgba(255, 255, 255, 0.3);
     margin-top: 0.5rem;
     font-weight: 300;
 }
@@ -983,26 +1099,6 @@ button:hover ~ .cursor--large,
     }
 }
 
-@keyframes rotateGlow {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-@keyframes pulse {
-    0%, 100% {
-        opacity: 1;
-        transform: scale(1);
-    }
-    50% {
-        opacity: 0.8;
-        transform: scale(1.05);
-    }
-}
-
 /* ===== RESPONSIVE DESIGN ===== */
 @media (max-width: 1200px) {
     .hero-title {
@@ -1022,6 +1118,10 @@ button:hover ~ .cursor--large,
         grid-template-columns: 1fr;
         gap: 3rem;
         text-align: center;
+    }
+    
+    .footer-social {
+        justify-content: center;
     }
 }
 
@@ -1058,7 +1158,7 @@ button:hover ~ .cursor--large,
         padding: 0 2rem;
     }
     
-    .game-showcase, .ai-card, .about-card {
+    .game-showcase, .ai-card, .about-card, .message-card {
         padding: 3rem 2rem;
     }
     
@@ -1068,6 +1168,21 @@ button:hover ~ .cursor--large,
     
     .game-stats-detail {
         grid-template-columns: 1fr;
+    }
+    
+    .nav-links.active {
+        display: flex !important;
+        flex-direction: column;
+        position: fixed;
+        top: 80px;
+        left: 0;
+        right: 0;
+        background: rgba(0, 0, 0, 0.98);
+        padding: 2rem;
+        z-index: 1000;
+        backdrop-filter: blur(20px);
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
 }
 
@@ -1084,7 +1199,7 @@ button:hover ~ .cursor--large,
         margin: 0 auto 3rem;
     }
     
-    .game-title-main, .ai-title, .about-title {
+    .game-title-main, .ai-title, .about-title, .message-title {
         font-size: 2rem;
     }
     
@@ -1101,20 +1216,6 @@ button:hover ~ .cursor--large,
         grid-template-columns: 1fr;
         gap: 2rem;
     }
-    
-    .nav-links.active {
-        display: flex !important;
-        flex-direction: column;
-        position: fixed;
-        top: 80px;
-        left: 0;
-        right: 0;
-        background: rgba(0, 0, 0, 0.98);
-        padding: 2rem;
-        z-index: 1000;
-        backdrop-filter: blur(20px);
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
 }
 
 @media (max-width: 480px) {
@@ -1130,11 +1231,15 @@ button:hover ~ .cursor--large,
         font-size: 2rem;
     }
     
-    .game-showcase, .ai-card, .about-card {
+    .game-showcase, .ai-card, .about-card, .message-card {
         padding: 2rem 1.5rem;
     }
     
     .stat-number {
         font-size: 2.5rem;
+    }
+    
+    .visual-placeholder {
+        height: 300px;
     }
 }

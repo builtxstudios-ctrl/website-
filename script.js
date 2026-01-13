@@ -1,7 +1,7 @@
 // Initialize everything when page loads
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('%c🚀 BuiltXStudio | Premium Gaming', 'color: #00A8FF; font-size: 18px; font-weight: bold;');
-    console.log('%c🎮 Crafting Digital Excellence', 'color: #fff; font-size: 14px;');
+    console.log('%c🚀 BuiltXStudio | Premium Gaming', 'color: #fff; font-size: 18px; font-weight: 300;');
+    console.log('%c🎮 Crafting Digital Excellence', 'color: #888; font-size: 14px;');
     
     initCustomCursor();
     initSmoothScroll();
@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initCounters();
     initInteractiveElements();
     initMobileMenu();
+    initParallax();
 });
 
 // ===== CUSTOM CURSOR =====
@@ -23,12 +24,20 @@ function initCustomCursor() {
     let mouseY = 0;
     let cursorX = 0;
     let cursorY = 0;
-    let speed = 0.2;
+    let speed = 0.15; // Slower for more premium feel
+    
+    // Hide cursor initially
+    cursorLarge.style.opacity = '0';
+    cursorSmall.style.opacity = '0';
     
     // Update cursor position
     document.addEventListener('mousemove', (e) => {
         mouseX = e.clientX;
         mouseY = e.clientY;
+        
+        // Show cursor on first movement
+        cursorLarge.style.opacity = '1';
+        cursorSmall.style.opacity = '1';
     });
     
     // Animation loop
@@ -50,18 +59,18 @@ function initCustomCursor() {
     animateCursor();
     
     // Cursor effects for interactive elements
-    const interactiveElements = document.querySelectorAll('a, button, .play-btn-main, .nav-link');
+    const interactiveElements = document.querySelectorAll('a, button, .play-btn-main, .nav-link, .social-icon');
     
     interactiveElements.forEach(element => {
         element.addEventListener('mouseenter', () => {
             cursorLarge.style.transform = 'translate(-50%, -50%) scale(1.5)';
-            cursorLarge.style.borderColor = 'rgba(0, 168, 255, 0.8)';
-            cursorSmall.style.transform = 'translate(-50%, -50%) scale(1.5)';
+            cursorLarge.style.borderColor = 'rgba(255, 255, 255, 0.8)';
+            cursorSmall.style.transform = 'translate(-50%, -50%) scale(2)';
         });
         
         element.addEventListener('mouseleave', () => {
             cursorLarge.style.transform = 'translate(-50%, -50%) scale(1)';
-            cursorLarge.style.borderColor = 'rgba(0, 168, 255, 0.5)';
+            cursorLarge.style.borderColor = 'rgba(255, 255, 255, 0.3)';
             cursorSmall.style.transform = 'translate(-50%, -50%) scale(1)';
         });
     });
@@ -86,6 +95,11 @@ function initSmoothScroll() {
                 const navLinks = document.querySelector('.nav-links');
                 if (navLinks.classList.contains('active')) {
                     navLinks.classList.remove('active');
+                    const menuToggle = document.querySelector('.menu-toggle');
+                    const spans = menuToggle.querySelectorAll('.hamburger span');
+                    spans[0].style.transform = 'none';
+                    spans[1].style.opacity = '1';
+                    spans[2].style.transform = 'none';
                 }
             }
         });
@@ -111,7 +125,7 @@ function initNavbarScroll() {
 // ===== ANIMATIONS =====
 function initAnimations() {
     // Fade in elements on scroll
-    const fadeElements = document.querySelectorAll('.section, .game-showcase, .ai-card, .about-card');
+    const fadeElements = document.querySelectorAll('.section, .game-showcase, .ai-card, .about-card, .message-card');
     
     const fadeObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -125,18 +139,18 @@ function initAnimations() {
     fadeElements.forEach(element => {
         element.style.opacity = '0';
         element.style.transform = 'translateY(30px)';
-        element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
         fadeObserver.observe(element);
     });
     
-    // Pulse animation for featured badge
-    const featuredBadge = document.querySelector('.featured-badge');
-    if (featuredBadge) {
+    // Subtle pulse animation for visual elements
+    const visualGlow = document.querySelector('.visual-glow');
+    if (visualGlow) {
         setInterval(() => {
-            featuredBadge.style.transform = 'scale(1.05)';
+            visualGlow.style.opacity = '0.8';
             setTimeout(() => {
-                featuredBadge.style.transform = 'scale(1)';
-            }, 300);
+                visualGlow.style.opacity = '1';
+            }, 1000);
         }, 3000);
     }
 }
@@ -149,13 +163,14 @@ function initCounters() {
         const target = parseInt(counter.getAttribute('data-count'));
         const suffix = counter.textContent.includes('M') ? 'M' : '';
         let count = 0;
-        const increment = target / 100;
+        const increment = target / 50; // Slower for premium feel
+        const duration = 2000; // 2 seconds
         
         const updateCounter = () => {
             if (count < target) {
                 count += increment;
                 counter.textContent = suffix ? Math.floor(count) + suffix : Math.floor(count);
-                setTimeout(updateCounter, 20);
+                setTimeout(updateCounter, duration / 100);
             } else {
                 counter.textContent = suffix ? target + suffix : target;
             }
@@ -177,17 +192,7 @@ function initCounters() {
 
 // ===== INTERACTIVE ELEMENTS =====
 function initInteractiveElements() {
-    // Play button functionality
-    const playButton = document.querySelector('.play-btn-main');
-    if (playButton) {
-        playButton.addEventListener('click', () => {
-            playButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>LOADING...</span>';
-            setTimeout(() => {
-                alert('Redirecting to Shadow Ascension...\n\nNote: This is a demo. In production, this would link to the actual game.');
-                playButton.innerHTML = '<i class="fas fa-play"></i><span>PLAY NOW</span>';
-            }, 1000);
-        });
-    }
+    // Play button already has onclick event in HTML
     
     // Notify button functionality
     const notifyBtn = document.querySelector('.notify-btn');
@@ -199,15 +204,19 @@ function initInteractiveElements() {
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             
             if (email && emailRegex.test(email)) {
-                notifyBtn.innerHTML = '<i class="fas fa-check"></i><span>SUBSCRIBED</span>';
-                notifyBtn.style.background = 'linear-gradient(135deg, #27ae60 0%, #2ecc71 100%)';
+                // Premium feedback effect
+                notifyBtn.innerHTML = '<i class="fas fa-check"></i>';
+                notifyBtn.style.color = '#fff';
+                notifyBtn.style.borderColor = 'rgba(255, 255, 255, 0.3)';
+                
+                // Reset after delay
                 setTimeout(() => {
-                    notifyBtn.innerHTML = '<span>NOTIFY ME</span>';
-                    notifyBtn.style.background = 'linear-gradient(135deg, #00A8FF 0%, #0097E6 100%)';
+                    notifyBtn.innerHTML = 'NOTIFY ME';
                     notifyInput.value = '';
                 }, 2000);
             } else {
-                notifyInput.style.borderColor = '#ff4757';
+                // Error effect
+                notifyInput.style.borderColor = 'rgba(255, 255, 255, 0.5)';
                 setTimeout(() => {
                     notifyInput.style.borderColor = 'rgba(255, 255, 255, 0.1)';
                 }, 2000);
@@ -222,23 +231,28 @@ function initInteractiveElements() {
         });
     }
     
-    // Contact email click
-    const contactEmail = document.querySelector('.contact-item');
-    if (contactEmail) {
-        contactEmail.addEventListener('click', () => {
-            window.location.href = 'mailto:builtxstudios@gmail.com';
+    // Contact elements click
+    document.querySelectorAll('.contact-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+            if (item.href) return; // If it's already a link
+            
+            if (item.querySelector('i.fa-envelope')) {
+                window.location.href = 'mailto:builtxstudios@gmail.com';
+            } else if (item.querySelector('i.fa-phone')) {
+                window.open('tel:+918210014145', '_self');
+            }
         });
-    }
+    });
     
-    // Social links hover effect
-    const socialLinks = document.querySelectorAll('.link-group a');
-    socialLinks.forEach(link => {
-        link.addEventListener('mouseenter', () => {
-            link.style.transform = 'translateX(5px)';
+    // Hover effects for cards
+    const cards = document.querySelectorAll('.featured-badge, .feature-tag, .ai-feature, .principle');
+    cards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            card.style.borderColor = 'rgba(255, 255, 255, 0.2)';
         });
         
-        link.addEventListener('mouseleave', () => {
-            link.style.transform = 'translateX(0)';
+        card.addEventListener('mouseleave', () => {
+            card.style.borderColor = 'rgba(255, 255, 255, 0.1)';
         });
     });
 }
@@ -249,15 +263,16 @@ function initMobileMenu() {
     const navLinks = document.querySelector('.nav-links');
     
     if (menuToggle && navLinks) {
-        menuToggle.addEventListener('click', () => {
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
             navLinks.classList.toggle('active');
             
             // Animate hamburger to X
             const spans = menuToggle.querySelectorAll('.hamburger span');
             if (navLinks.classList.contains('active')) {
-                spans[0].style.transform = 'rotate(45deg) translate(6px, 6px)';
+                spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
                 spans[1].style.opacity = '0';
-                spans[2].style.transform = 'rotate(-45deg) translate(6px, -6px)';
+                spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
             } else {
                 spans[0].style.transform = 'none';
                 spans[1].style.opacity = '1';
@@ -279,22 +294,61 @@ function initMobileMenu() {
 }
 
 // ===== PARALLAX EFFECT =====
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const hero = document.querySelector('.hero');
-    
-    if (hero) {
-        const rate = scrolled * -0.5;
-        hero.style.backgroundPosition = `center ${rate}px`;
-    }
-});
+function initParallax() {
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        
+        // Parallax for hero elements
+        const heroContent = document.querySelector('.hero-content');
+        if (heroContent) {
+            heroContent.style.transform = `translateY(${scrolled * 0.05}px)`;
+        }
+        
+        // Parallax for game visual
+        const gameVisual = document.querySelector('.game-visual');
+        if (gameVisual) {
+            gameVisual.style.transform = `translateY(${scrolled * 0.03}px)`;
+        }
+    });
+}
 
 // ===== PAGE LOAD ANIMATION =====
 window.addEventListener('load', () => {
     document.body.style.opacity = '0';
-    document.body.style.transition = 'opacity 0.5s ease';
+    document.body.style.transition = 'opacity 1s ease';
     
     setTimeout(() => {
         document.body.style.opacity = '1';
     }, 100);
+    
+    // Add loaded class for animations
+    setTimeout(() => {
+        document.body.classList.add('loaded');
+    }, 1500);
 });
+
+// ===== HOVER SOUND EFFECTS (Optional) =====
+function initHoverSounds() {
+    // This is a placeholder for hover sound effects
+    // You can add subtle hover sounds for a premium feel
+    const hoverElements = document.querySelectorAll('.btn-primary, .btn-secondary, .play-btn-main, .notify-btn');
+    
+    hoverElements.forEach(element => {
+        element.addEventListener('mouseenter', () => {
+            // Could add subtle sound effect here
+            console.log('hover sound');
+        });
+    });
+}
+
+// Export functions if needed
+window.BuiltXStudio = {
+    initCustomCursor,
+    initSmoothScroll,
+    initNavbarScroll,
+    initAnimations,
+    initCounters,
+    initInteractiveElements,
+    initMobileMenu,
+    initParallax
+};
